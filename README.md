@@ -31,7 +31,7 @@ Me apasiona construir soluciones robustas tanto en la web como en entornos indus
 
 ---
 
-## 🛠️ Stack tecnológico
+## Stack tecnológico
 
 ### Frontend
 <p>
@@ -80,24 +80,14 @@ Me apasiona construir soluciones robustas tanto en la web como en entornos indus
 
 ## **Proyectos destacados**
 
-### 🏺 [Museo Etnológico Almódovar del Río](https://github.com/robertcanoe/museo-etnologico-web)
+### [Museo Etnológico Almódovar del Río](https://github.com/robertcanoe/museo-etnologico-web)
 Página web oficial del **Museo Etnológico de Almódovar del Río**, mi pueblo. Historia, tradiciones y cultura local a través de galerías, exposiciones y eventos. Disponible en producción en [museoetnologico.es](https://museoetnologico.es).  
 `TypeScript` · `Angular` · `HTML` · `CSS`
 
-### 🍺 [BrewScada](https://github.com/robertcanoe/BrewScada)
+### [BrewScada](https://github.com/robertcanoe/BrewScada)
 Sistema **SCADA** para monitorización y control de procesos de elaboración de cerveza. Interfaz industrial robusta con visualización de datos en tiempo real.  
 `C#` · `.NET` · `MongoDB` · `WinForms`
 
-### 🎮 [Escape Terminal](https://github.com/robertcanoe/escape-terminal)
+### [Escape Terminal](https://github.com/robertcanoe/escape-terminal)
 Juego de aventuras en terminal donde los jugadores resuelven acertijos para escapar. Experiencia inmersiva directamente desde la línea de comandos.  
 `JavaScript` · `HTML` · `CSS`
-
----
-
-## 📊 Estadísticas de GitHub
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=robertcanoe&show_icons=true&theme=dracula&hide_border=true&icon_color=00F2FF&title_color=00F2FF&text_color=F0F0EC&custom_title=Estad%C3%ADsticas%20de%20Roberto&card_width=390" />
-  <br/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=robertcanoe&layout=compact&theme=dracula&hide_border=true&title_color=00F2FF&text_color=F0F0EC" />
-</p>
