@@ -91,3 +91,7 @@ Sistema **SCADA** para monitorización y control de procesos de elaboración de 
 ### [Escape Terminal](https://github.com/robertcanoe/escape-terminal)
 Juego de aventuras en terminal donde los jugadores resuelven acertijos para escapar. Experiencia inmersiva directamente desde la línea de comandos.  
 `JavaScript` · `HTML` · `CSS`
+
+---
+
+[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/robertcanoe?cardType=github&theme=tokyonight&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)
