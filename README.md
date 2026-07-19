@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=00F2FF&center=true&vCenter=true&width=700&lines=Hola%2C+soy+Roberto+Cano+Estevez!+%F0%9F%91%8B;Full-Stack+Developer;Industrial+Automation+%F0%9F%A4%96;Deuser+%2F+Indra+Group" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=00F2FF&center=true&vCenter=true&width=700&lines=Hola%2C+soy+Roberto+Cano+Est%C3%A9vez!+%F0%9F%91%8B;Full-Stack+Developer;Industrial+Automation+%F0%9F%A4%96;Programador+SCADA+%40+Indra+Group" alt="Typing SVG" />
 </p>
 
 
 <p align="center">
-  <b>Full-Stack Developer · Industrial Automation · 2º DAW @ IES Gran Capitán · Deuser / Indra Group</b>
+  <b>Full-Stack Developer · Industrial Automation · Técnico Superior DAW · Indra Group</b>
 </p>
 
 <p align="center">
@@ -20,12 +20,12 @@
 
 ## 🙋‍♂️ Sobre mí
 
-Soy desarrollador Full-Stack de **Almódovar del Río, Córdoba** 🇪🇸, actualmente cursando **2º DAW en IES Gran Capitán** en régimen de **formación dual** con **Deuser / Indra Group**, donde trabajo en el departamento de **Software Factory OT**.
+Soy desarrollador Full-Stack de **Almódovar del Río, Córdoba** 🇪🇸, **Técnico Superior en Desarrollo de Aplicaciones Web (DAW)** por el IES Gran Capitán. Actualmente trabajo en **Indra Group** como **Programador de Sistemas SCADA**, desarrollando soluciones para entornos industriales (Industria 4.0).
 
-Me apasiona construir soluciones robustas tanto en la web como en entornos industriales: desde aplicaciones Angular/React hasta sistemas SCADA, integración OPC UA y programación de robots KUKA. Siempre buscando el código más limpio, los principios SOLID y las mejores prácticas de la industria.
+Me apasiona construir soluciones robustas tanto en la web como en entornos industriales: desde aplicaciones Angular/React hasta sistemas SCADA, integración OPC UA y programación de PLCs. Siempre buscando el código más limpio, los principios SOLID y las mejores prácticas de la industria.
 
-- **Actualmente en:** Software Factory OT — Deuser / Indra Group
-- **Especializacióndome en:** KUKA Robotics (KMR, Sunrise Workbench), SCADA, OPC UA
+- **Actualmente en:** Indra Group — Programador de Sistemas SCADA
+- **Especializándome en:** SCADA web, OPC UA, S7 Plus, integración IT/OT
 - **Aprendiendo:** Microservicios, arquitectura limpia en .NET Core, Angular Signals
 - **Pregúntame sobre:** C# · .NET Core · Angular · React · Docker · automatización industrial
 
@@ -51,6 +51,7 @@ Me apasiona construir soluciones robustas tanto en la web como en entornos indus
   <img src="https://img.shields.io/badge/Entity_Framework-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
   <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+</p>
 
 ### Bases de datos
 <p>
@@ -70,26 +71,35 @@ Me apasiona construir soluciones robustas tanto en la web como en entornos indus
 
 ### Automatización Industrial
 <p>
-  <img src="https://img.shields.io/badge/KUKA_Robotics-FF6600?style=for-the-badge&logoColor=white" />
   <img src="https://img.shields.io/badge/SCADA-003366?style=for-the-badge&logoColor=white" />
   <img src="https://img.shields.io/badge/OPC_UA-0055A5?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/S7_Plus-003366?style=for-the-badge&logoColor=white" />
   <img src="https://img.shields.io/badge/PLC_Programming-grey?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/MES-0078D4?style=for-the-badge&logoColor=white" />
 </p>
 
 ---
 
 ## **Proyectos destacados**
 
+### [mi-portfolio](https://github.com/robertcanoe/mi-portfolio)
+Portfolio personal desarrollado con **Astro**, **Tailwind CSS** y animaciones con **GSAP** y **Framer Motion**. Desplegado en Vercel.  
+`Astro` · `TypeScript` · `Tailwind CSS` · `GSAP`
+
 ### [Museo Etnológico Almódovar del Río](https://github.com/robertcanoe/museo-etnologico-web)
-Página web oficial del **Museo Etnológico de Almódovar del Río**, mi pueblo. Historia, tradiciones y cultura local a través de galerías, exposiciones y eventos. Disponible en producción en [museoetnologico.es](https://museoetnologico.es).  
+Página web oficial del **Museo Etnológico de Almódovar del Río**. Disponible en producción en [museoetnologico.es](https://museoetnologico.es).  
 `TypeScript` · `Angular` · `HTML` · `CSS`
 
 ### [BrewScada](https://github.com/robertcanoe/BrewScada)
-Sistema **SCADA** para monitorización y control de procesos de elaboración de cerveza. Interfaz industrial robusta con visualización de datos en tiempo real.  
+Sistema **SCADA** para monitorización y control de procesos de elaboración de cerveza. Interfaz industrial con visualización de datos en tiempo real.  
 `C#` · `.NET` · `MongoDB` · `WinForms`
 
+### [obd-carscan](https://github.com/robertcanoe/obd-carscan)
+Aplicación de diagnóstico OBD-II para vehículos. Conecta un adaptador ELM327 al puerto OBD-II y visualiza en tiempo real los parámetros del motor.  
+`TypeScript` · `Node.js`
+
 ### [Escape Terminal](https://github.com/robertcanoe/escape-terminal)
-Juego de aventuras en terminal donde los jugadores resuelven acertijos para escapar. Experiencia inmersiva directamente desde la línea de comandos.  
+Juego de aventuras en terminal donde los jugadores resuelven acertijos para escapar.  
 `JavaScript` · `HTML` · `CSS`
 
 ---
