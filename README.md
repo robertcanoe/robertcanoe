@@ -1,10 +1,9 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=1D4ED8&center=true&vCenter=true&width=700&lines=Hola%2C+soy+Roberto+Cano+Est%C3%A9vez!+%F0%9F%91%8B;Full-Stack+Developer;Industrial+Automation+%F0%9F%A4%96;Programador+SCADA+%40+Indra+Group" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&duration=3000&pause=1000&color=1D4ED8&center=true&vCenter=true&width=800&lines=Hola%2C+soy+Roberto+Cano+Est%C3%A9vez!+%F0%9F%91%8B;Ingeniero+de+Sistemas+SCADA+%40+Indra+Group;Integraci%C3%B3n+IT%2FOT+%26+Industria+4.0+%F0%9F%8F%AD;WinCC+Unified+%C2%B7+OPC+UA+%C2%B7+S7+Plus+%C2%B7+MES" alt="Typing SVG" />
 </p>
 
-
 <p align="center">
-  <b>Full-Stack Developer · Industrial Automation · Técnico Superior DAW · Indra Group</b>
+  <b>Ingeniero de Sistemas SCADA · Integración IT/OT &amp; Industria 4.0 · Indra Group</b>
 </p>
 
 <p align="center">
@@ -18,69 +17,26 @@
 
 ---
 
-## 🙋‍♂️ Sobre mí
+## Sobre mí
 
-Soy desarrollador Full-Stack de **Almódovar del Río, Córdoba** 🇪🇸, **Técnico Superior en Desarrollo de Aplicaciones Web (DAW)** por el IES Gran Capitán. Actualmente trabajo en **Indra Group** como **Programador de Sistemas SCADA**, desarrollando soluciones para entornos industriales (Industria 4.0).
+Ingeniero de Sistemas SCADA en **Indra Group** (Córdoba, España). Integro y desarrollo soluciones SCADA para entornos industriales y Industria 4.0. Técnico Superior en Desarrollo de Aplicaciones Web por el IES Gran Capitán.
 
-Me apasiona construir soluciones robustas tanto en la web como en entornos industriales: desde aplicaciones Angular/React hasta sistemas SCADA, integración OPC UA y programación de PLCs. Siempre buscando el código más limpio, los principios SOLID y las mejores prácticas de la industria.
-
-- **Actualmente en:** Indra Group — Programador de Sistemas SCADA
-- **Especializándome en:** SCADA web, OPC UA, S7 Plus, integración IT/OT
-- **Aprendiendo:** Microservicios, arquitectura limpia en .NET Core, Angular Signals
-- **Pregúntame sobre:** C# · .NET Core · Angular · React · Docker · automatización industrial
-
----
-
-## Stack tecnológico
-
-### Frontend
-<p>
-  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-</p>
-
-### Backend
-<p>
-  <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white" />
-  <img src="https://img.shields.io/badge/.NET_Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
-  <img src="https://img.shields.io/badge/Entity_Framework-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-</p>
-
-### Bases de datos
-<p>
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
-</p>
-
-### DevOps & Herramientas
-<p>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=github&logoColor=white" />
-</p>
-
-### Automatización Industrial
-<p>
-  <img src="https://img.shields.io/badge/SCADA-003366?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/OPC_UA-0055A5?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/S7_Plus-003366?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/PLC_Programming-grey?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/MES-0078D4?style=for-the-badge&logoColor=white" />
-</p>
+**A qué me dedico**
+- Puesta en marcha y comisionado en fábrica de líneas de producción.
+- Desarrollo de interfaces HMI y sistemas SCADA.
+- Comunicación entre planta y sistemas corporativos (OT/IT, MES).
+- Pruebas de campo y diagnóstico de comunicaciones industriales.
 
 ---
 
-## **Proyectos destacados**
+## Tecnologías
+
+**Industrial:** WinCC Unified · OPC UA · S7 Plus · MES  
+**Desarrollo:** C# · .NET · Angular · TypeScript · Docker
+
+---
+
+## Proyectos
 
 ### [mi-portfolio](https://github.com/robertcanoe/mi-portfolio)
 Portfolio personal desarrollado con **Astro**, **Tailwind CSS** y animaciones con **GSAP** y **Framer Motion**. Desplegado en Vercel.  
