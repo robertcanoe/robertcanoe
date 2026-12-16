@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=1D4ED8&center=true&vCenter=true&width=700&lines=Hola%2C+soy+Roberto+Cano+Est%C3%A9vez!+%F0%9F%91%8B;Full-Stack+Developer;Industrial+Automation+%F0%9F%A4%96;Programador+SCADA+%40+Indra+Group" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&duration=3000&pause=1000&color=1D4ED8&center=true&vCenter=true&width=800&lines=Hola%2C+soy+Roberto+Cano+Est%C3%A9vez!+%F0%9F%91%8B;Ingeniero+de+Sistemas+SCADA+%40+Indra+Group;Integraci%C3%B3n+IT%2FOT+%26+Industria+4.0+%F0%9F%8F%AD;WinCC+Unified+%C2%B7+OPC+UA+%C2%B7+S7+Plus+%C2%B7+MES" alt="Typing SVG" />
 </p>
 
-
 <p align="center">
-  <b>Full-Stack Developer · Industrial Automation · Técnico Superior DAW · Indra Group</b>
+  <b>Ingeniero de Sistemas SCADA · Integración IT/OT &amp; Industria 4.0 · Indra Group</b><br/>
+  <sub>Técnico Superior DAW · Desarrollo web como segunda pasión</sub>
 </p>
 
 <p align="center">
@@ -20,18 +20,35 @@
 
 ## 🙋‍♂️ Sobre mí
 
-Soy desarrollador Full-Stack de **Almódovar del Río, Córdoba** 🇪🇸, **Técnico Superior en Desarrollo de Aplicaciones Web (DAW)** por el IES Gran Capitán. Actualmente trabajo en **Indra Group** como **Programador de Sistemas SCADA**, desarrollando soluciones para entornos industriales (Industria 4.0).
+Soy **Ingeniero de Sistemas SCADA en Indra Group** (Córdoba, España 🇪🇸). Me dedico a la **integración y desarrollo de soluciones SCADA para entornos industriales (Industria 4.0)**, y tengo formación como **Técnico Superior en Desarrollo de Aplicaciones Web (DAW)** por el IES Gran Capitán, algo que me da una visión de puente entre el mundo de planta (OT) y el del software (IT).
 
-Me apasiona construir soluciones robustas tanto en la web como en entornos industriales: desde aplicaciones Angular/React hasta sistemas SCADA, integración OPC UA y programación de PLCs. Siempre buscando el código más limpio, los principios SOLID y las mejores prácticas de la industria.
+### 🏭 Qué hago en Indra
+- **Puesta en marcha y comisionado en fábrica** de líneas de producción para programas de Defensa en Córdoba.
+- **Desarrollo y configuración de HMI y sistemas SCADA** con **WinCC Unified**.
+- **Pasarelas de comunicación OT/IT** que conectan PLCs y dispositivos de planta mediante **OPC UA** y **S7 Plus**.
+- **Integración de datos de planta con sistemas corporativos MES** para monitorización en tiempo real.
+- **Pruebas de campo, verificación de señales y diagnóstico** de comunicaciones industriales en entorno de fabricación.
 
-- **Actualmente en:** Indra Group — Programador de Sistemas SCADA
-- **Especializándome en:** SCADA web, OPC UA, S7 Plus, integración IT/OT
+### 🌱 Más allá de la planta
+- **Actualmente en:** Indra Group — Ingeniero de Sistemas SCADA
+- **Especializándome en:** SCADA, integración IT/OT, OPC UA, S7 Plus, MES
 - **Aprendiendo:** Microservicios, arquitectura limpia en .NET Core, Angular Signals
-- **Pregúntame sobre:** C# · .NET Core · Angular · React · Docker · automatización industrial
+- **Pregúntame sobre:** SCADA/HMI · comunicaciones industriales · C# · .NET Core · Angular · React · Docker
 
 ---
 
 ## Stack tecnológico
+
+### Automatización Industrial & SCADA
+<p>
+  <img src="https://img.shields.io/badge/WinCC_Unified-009999?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/SCADA-003366?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/OPC_UA-0055A5?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/S7_Plus-003366?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/PLCs-grey?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/MES-0078D4?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/IT%2FOT-1D4ED8?style=for-the-badge&logoColor=white" />
+</p>
 
 ### Frontend
 <p>
@@ -67,15 +84,6 @@ Me apasiona construir soluciones robustas tanto en la web como en entornos indus
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
   <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
   <img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=github&logoColor=white" />
-</p>
-
-### Automatización Industrial
-<p>
-  <img src="https://img.shields.io/badge/SCADA-003366?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/OPC_UA-0055A5?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/S7_Plus-003366?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/PLC_Programming-grey?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/MES-0078D4?style=for-the-badge&logoColor=white" />
 </p>
 
 ---
