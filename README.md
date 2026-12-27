@@ -1,63 +1,21 @@
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&duration=3000&pause=1000&color=1D4ED8&center=true&vCenter=true&width=800&lines=Hola%2C+soy+Roberto+Cano+Est%C3%A9vez!+%F0%9F%91%8B;Ingeniero+de+Sistemas+SCADA+%40+Indra+Group;Integraci%C3%B3n+IT%2FOT+%26+Industria+4.0+%F0%9F%8F%AD;WinCC+Unified+%C2%B7+OPC+UA+%C2%B7+S7+Plus+%C2%B7+MES" alt="Typing SVG" />
-</p>
+<!-- Generado con scripts/generar.py: los textos se cambian allí. -->
 
-<p align="center">
-  <b>Ingeniero de Sistemas SCADA · Integración IT/OT &amp; Industria 4.0 · Indra Group</b>
-</p>
+<a href="https://robertcanoe.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cabecera-dark.svg"><img src="assets/cabecera-light.svg" width="100%" alt="Roberto Cano Estévez, Ingeniero de Sistemas SCADA. Actualmente en Indra Group. Integro sistemas industriales con SCADA, OPC UA y PLC y, fuera del trabajo, construyo aplicaciones web con React, Astro y TypeScript."></picture></a>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/robertocanoe/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:rcanoestevez@proton.me">
-    <img src="https://img.shields.io/badge/ProtonMail-8B89CC?style=for-the-badge&logo=protonmail&logoColor=white" />
-  </a>
-</p>
+<a href="mailto:rcanoestevez@proton.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-contacto-dark.svg"><img src="assets/boton-contacto-light.svg" height="44" alt="Contáctame"></picture></a>&nbsp;
+<a href="https://robertcanoe.dev/assets/docs/CV-RobertoCanoEstevez.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-cv-dark.svg"><img src="assets/boton-cv-light.svg" height="44" alt="Ver CV"></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/robertocanoe/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-linkedin-dark.svg"><img src="assets/boton-linkedin-light.svg" height="44" alt="LinkedIn"></picture></a>&nbsp;
+<a href="https://robertcanoe.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-portfolio-dark.svg"><img src="assets/boton-portfolio-light.svg" height="44" alt="Portfolio"></picture></a>
 
----
+<h3><a href="https://robertcanoe.dev/#experiencia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-experiencia-dark.svg"><img src="assets/titulo-experiencia-light.svg" height="32" alt="Formación y Experiencia"></picture></a></h3>
 
-## Sobre mí
+<a href="https://robertcanoe.dev/#experiencia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/experiencia-actual-dark.svg"><img src="assets/experiencia-actual-light.svg" width="420" align="top" alt="Junio 2026 - Actualidad: Ingeniero de Sistemas SCADA. Indra Group. Puesta en marcha y comisionado de líneas de producción. Interfaces HMI y sistemas SCADA con WinCC Unified. Pasarelas OT/IT por OPC UA y S7 Plus, e integración con MES. Pruebas de campo y diagnóstico de comunicaciones industriales."></picture></a>
+<a href="https://robertcanoe.dev/#experiencia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/experiencia-antes-dark.svg"><img src="assets/experiencia-antes-light.svg" width="404" align="top" alt="Enero 2026 - Mayo 2026: Desarrollador de Software OT. Prácticas en Deuser Indra Group. Enero 2025 - Marzo 2025: Desarrollador de Software. Prácticas en Deuser a Minsait Business. Septiembre 2024 - Junio 2026: Técnico Superior en Desarrollo de Aplicaciones Web (DAW). IES Gran Capitán."></picture></a>
 
-Ingeniero de Sistemas SCADA en **Indra Group** (Córdoba, España). Integro y desarrollo soluciones SCADA para entornos industriales y Industria 4.0. Técnico Superior en Desarrollo de Aplicaciones Web por el IES Gran Capitán.
+<h3><a href="https://robertcanoe.dev/#proyectos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-proyectos-dark.svg"><img src="assets/titulo-proyectos-light.svg" height="32" alt="Proyectos"></picture></a></h3>
 
-**A qué me dedico**
-- Puesta en marcha y comisionado en fábrica de líneas de producción.
-- Desarrollo de interfaces HMI y sistemas SCADA.
-- Comunicación entre planta y sistemas corporativos (OT/IT, MES).
-- Pruebas de campo y diagnóstico de comunicaciones industriales.
+<a href="https://github.com/robertcanoe/FactuDesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-factudesk-dark.svg"><img src="assets/proyecto-factudesk-light.svg" width="828" align="top" alt="FactuDesk. Programa de facturación de escritorio, de uso propio: facturas, presupuestos, cobros y registro VERI*FACTU para un autónomo. Con app de Android para consultar facturas y apuntar cobros. C#, .NET, Avalonia, SQLite, Kotlin."></picture></a>
+<a href="https://github.com/robertcanoe/obd-carscan"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-obd-carscan-dark.svg"><img src="assets/proyecto-obd-carscan-light.svg" width="420" align="top" alt="OBD CarScan. Diagnóstico de un BMW 320d E90 desde Linux: averías explicadas en español y datos del motor en vivo. C#, .NET, React, TypeScript."></picture></a>
+<a href="https://github.com/robertcanoe/museo-etnologico-web"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-museo-etnologico-dark.svg"><img src="assets/proyecto-museo-etnologico-light.svg" width="404" align="top" alt="Museo Etnológico Web. Sitio web oficial del Museo Etnológico de Almodóvar del Río, en producción con dominio propio. Next.js, React, TypeScript."></picture></a>
 
----
-
-## Tecnologías
-
-**Industrial:** WinCC Unified · OPC UA · S7 Plus · MES  
-**Desarrollo:** C# · .NET · Angular · TypeScript · Docker
-
----
-
-## Proyectos
-
-### [mi-portfolio](https://github.com/robertcanoe/mi-portfolio)
-Portfolio personal desarrollado con **Astro**, **Tailwind CSS** y animaciones con **GSAP** y **Framer Motion**. Desplegado en Vercel.  
-`Astro` · `TypeScript` · `Tailwind CSS` · `GSAP`
-
-### [Museo Etnológico Almódovar del Río](https://github.com/robertcanoe/museo-etnologico-web)
-Página web oficial del **Museo Etnológico de Almódovar del Río**. Disponible en producción en [museoetnologico.es](https://museoetnologico.es).  
-`TypeScript` · `Angular` · `HTML` · `CSS`
-
-### [BrewScada](https://github.com/robertcanoe/BrewScada)
-Sistema **SCADA** para monitorización y control de procesos de elaboración de cerveza. Interfaz industrial con visualización de datos en tiempo real.  
-`C#` · `.NET` · `MongoDB` · `WinForms`
-
-### [obd-carscan](https://github.com/robertcanoe/obd-carscan)
-Aplicación de diagnóstico OBD-II para vehículos. Conecta un adaptador ELM327 al puerto OBD-II y visualiza en tiempo real los parámetros del motor.  
-`TypeScript` · `Node.js`
-
-### [Escape Terminal](https://github.com/robertcanoe/escape-terminal)
-Juego de aventuras en terminal donde los jugadores resuelven acertijos para escapar.  
-`JavaScript` · `HTML` · `CSS`
-
----
-
-[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/robertcanoe?cardType=github&theme=tokyonight&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)
+También: [BrewScada](https://github.com/robertcanoe/BrewScada), un SCADA para una planta cervecera, y [Escape de la Terminal](https://github.com/robertcanoe/escape-terminal), un juego para aprender Linux.
