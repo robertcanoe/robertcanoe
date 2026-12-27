@@ -70,8 +70,10 @@ ANTES = [  # fechas, puesto, lugar
     ("Septiembre 2024 - Junio 2026", "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)", "IES Gran Capitán"),
 ]
 
-# El primero sale destacado a todo el ancho (con el texto `largo` en el escritorio) y el resto en
-# dos columnas. Las etiquetas que no caben en el móvil se omiten.
+# El primero sale destacado a todo el ancho y el resto en dos columnas; si el último se queda solo
+# en su fila, también ocupa todo el ancho. `largo` es el texto de las tarjetas anchas en el
+# escritorio y `boton`, el de un botón para lo que abre la tarjeta. Las etiquetas que no caben en
+# el móvil se omiten.
 PROYECTOS = [
     {
         "archivo": "factudesk",
@@ -99,11 +101,22 @@ PROYECTOS = [
         "texto": "Sitio web oficial del Museo Etnológico de Almodóvar del Río, en producción con dominio propio.",
         "etiquetas": ["Next.js", "React", "TypeScript"],
     },
+    {
+        "archivo": "escape-terminal",
+        "titulo": "Escape de la Terminal",
+        "enlace": "https://robertcanoe.github.io/escape-terminal/",
+        "boton": "Jugar",
+        "captura": "img_project2.webp",
+        "texto": "Juego tipo escape room para aprender comandos de Linux desde la línea de comandos.",
+        "largo": "Juego educativo tipo escape room para aprender comandos de Linux de forma inmersiva, "
+        "directamente desde la línea de comandos.",
+        "etiquetas": ["JavaScript", "HTML", "CSS"],
+    },
 ]
 
 CIERRE = (  # Markdown
-    f"También: [BrewScada]({GITHUB}/BrewScada), un SCADA para una planta cervecera, y "
-    f"[Escape de la Terminal]({GITHUB}/escape-terminal), un juego para aprender Linux."
+    f"También: [BrewScada]({GITHUB}/BrewScada), un SCADA para una planta cervecera, y el "
+    f"[código de Escape de la Terminal]({GITHUB}/escape-terminal)."
 )
 
 # ───────────────────────────────── Diseño ──────────────────────────────────
@@ -137,6 +150,7 @@ ICONOS = {  # 24×24, los del portfolio
     "cv": f'<path {TRAZO} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path {TRAZO} d="M14 2v6h6m-4 5H8m8 4H8m2-8H8"/>',
     "linkedin": '<path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/>',
     "portfolio": f'<path {TRAZO} d="m8 5-7 7 7 7M16 5l7 7-7 7"/>',
+    "externo": f'<path {TRAZO} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>',
 }
 
 # Movimiento: los mismos tiempos del portfolio. Sin animaciones, o con movimiento reducido,
@@ -282,15 +296,20 @@ class Lienzo:
 
     def composiciones(self, minimos, dibujar):
         """Una composición por cada ancho mínimo (de mayor a menor). Se ve solo la que toca."""
-        clases = [f"a{i}" for i in range(len(minimos))]
+        clases = [f"a{i}" for i in range(len(minimos) + 1)]
         self.css.append(",".join(f".{c}" for c in clases[1:]) + "{display:none}")
-        for i, (clase, minimo) in enumerate(zip(clases, minimos)):
+        dibujos = []
+        for minimo in minimos:
             self.limite = minimo
-            self.cuerpo.append(f'<g class="{clase}">{dibujar(minimo)}</g>')
-            if i:
-                self.css.append(f"@media(max-width:{minimos[i - 1] - 0.02:g}px){{.{clases[i - 1]}{{display:none}}.{clase}{{display:inline}}}}")
-        # Pantallas de 320 px: la última se reduce lo justo para caber.
-        self.css.append(f"@media(max-width:{minimos[-1] - 0.02:g}px){{.{clases[-1]}{{transform:scale(.86)}}}}")
+            dibujos.append(dibujar(minimo))
+        self.cuerpo += [f'<g class="{clase}">{dibujo}</g>' for clase, dibujo in zip(clases, dibujos)]
+        # En pantallas de 320 px no se llega al ancho menor: esa composición se encoge entera, como una foto.
+        self.cuerpo.append(
+            f'<svg class="{clases[-1]}" width="100%" height="100%" viewBox="0 0 {minimos[-1]} {self.alto}" '
+            f'preserveAspectRatio="xMinYMin meet">{dibujos[-1]}</svg>'
+        )
+        for i, minimo in enumerate(minimos):
+            self.css.append(f"@media(max-width:{minimo - 0.02:g}px){{.{clases[i]}{{display:none}}.{clases[i + 1]}{{display:inline}}}}")
 
     def svg(self, titulo):
         w, h = self.ancho, self.alto
@@ -411,7 +430,9 @@ def experiencia_actual(f, t):
             o.append(f'<circle cx="{x + 5}" cy="{y + interlineado / 2:g}" r="2.5" fill="{t["suave"]}"/>{parrafo}')
             y += h + 6
         comprobar("experiencia-actual", minimo, y - 6, ALTO_EXPERIENCIA - 20)
-        fin = y - 10 if minimo == ANCHOS[0] else ALTO_EXPERIENCIA
+        # Apilados, la línea sigue hasta abajo. Se alarga de más (el SVG la recorta) para que también
+        # llegue cuando el bloque se encoge.
+        fin = y - 10 if minimo == ANCHOS[0] else ALTO_EXPERIENCIA + 100
         return (
             f'<path d="M7.5 12V{fin}" stroke="{t["linea"]}"/><circle cx="7.5" cy="12" r="7.5" fill="{t["halo"]}"/>'
             f'<circle cx="7.5" cy="12" r="5" fill="{t["acento"]}"/>{"".join(o)}'
@@ -454,8 +475,17 @@ def captura(ruta, ancho=800):
     return ancho, im.height, base64.b64encode(datos.getvalue()).decode()
 
 
+def columna_de(i):
+    """La primera va destacada y el resto en dos columnas; si la última queda sola, a todo el ancho."""
+    if i == 0:
+        return "destacada"
+    if i % 2 and i == len(PROYECTOS) - 1:
+        return "ancha"
+    return "izquierda" if i % 2 else "derecha"
+
+
 def tarjeta(f, t, proyecto, foto, columna):
-    """`columna`: "destacada", "izquierda" o "derecha"."""
+    """`columna`: "destacada", "ancha", "izquierda" o "derecha"."""
     iw, ih, datos = foto
     H = ALTO_TARJETA
     lz = Lienzo(f, t, H + SEPARACION)
@@ -487,22 +517,56 @@ def tarjeta(f, t, proyecto, foto, columna):
         sombra = lz.caja(0, 1, w, H, 8, t["sombra"]) if t["sombra"] else ""
         return sombra + lz.caja(0, 0, w, H, 8, t["tarjeta"], t["tarjeta_linea"])
 
-    def destacada():
-        """Captura a la izquierda y texto a la derecha."""
-        texto, h = lz.parrafo(24, 0, 356, 26, proyecto["largo"], 16, 400, t["texto"])
-        y = round((H - 82 - h) / 2)
-        texto, _ = lz.parrafo(24, y + 38, 356, 26, proyecto["largo"], 16, 400, t["texto"])
+    def ancho_boton(margen, tam, icono):
+        return 2 * margen + icono + 8 + f.ancho(proyecto["boton"], tam, 500)
+
+    def boton(x, y, alto, margen, tam, icono):
+        """El botón azul del portfolio."""
         return (
-            fondo("100%")
-            + f'<rect x="1" y="1" style="width:50%" height="{H - 2}" rx="7" fill="{t["panel"]}"/>'
-            + f'<svg x="50%" overflow="visible"><rect x="-9" y="1" width="9" height="{H - 2}" fill="{t["panel"]}"/><rect y="1" width="9" height="{H - 2}" fill="{t["tarjeta"]}"/></svg>'
-            + foto_en("25%", H / 2, 370, H - 48)
-            + f'<svg x="50%" overflow="visible">{lz.texto(24, y, 28, proyecto["titulo"], 20, 600, t["titulo"])}{texto}{etiquetas(24, y + 54 + h, 366)}</svg>'
+            lz.caja(x, y, ancho_boton(margen, tam, icono), alto, 6, t["lleno"])
+            + lz.icono("externo", x + margen, y + (alto - icono) / 2, icono, "#fff")
+            + lz.texto(x + margen + icono + 8, y, alto, proyecto["boton"], tam, 500, "#fff")
         )
+
+    def horizontal():
+        """Texto y captura en paralelo. La destacada lleva la captura a la izquierda; la ancha, a la derecha."""
+        derecha = columna == "ancha"
+        largo = proyecto.get("largo", proyecto["texto"])
+        extra = 20 + 44 if "boton" in proyecto else 0
+        _, h = lz.parrafo(24, 0, 356, 26, largo, 16, 400, t["texto"])
+        y = round((H - 82 - h - extra) / 2)
+        texto = lz.texto(24, y, 28, proyecto["titulo"], 20, 600, t["titulo"])
+        texto += lz.parrafo(24, y + 38, 356, 26, largo, 16, 400, t["texto"])[0] + etiquetas(24, y + 54 + h, 366)
+        if extra:
+            texto += boton(24, y + 54 + h + 28 + 20, 44, 16, 16, 16)
+        if derecha:
+            panel = (
+                f'<rect x="50%" y="1" style="width:calc(50% - 1px)" height="{H - 2}" rx="7" fill="{t["panel"]}"/>'
+                f'<svg x="50%" overflow="visible"><rect y="1" width="9" height="{H - 2}" fill="{t["panel"]}"/></svg>'
+            )
+        else:
+            panel = (
+                f'<rect x="1" y="1" style="width:50%" height="{H - 2}" rx="7" fill="{t["panel"]}"/>'
+                f'<svg x="50%" overflow="visible"><rect x="-9" y="1" width="9" height="{H - 2}" fill="{t["panel"]}"/>'
+                f'<rect y="1" width="9" height="{H - 2}" fill="{t["tarjeta"]}"/></svg>'
+            )
+        lado_texto = texto if derecha else f'<svg x="50%" overflow="visible">{texto}</svg>'
+        return fondo("100%") + panel + foto_en("75%" if derecha else "25%", H / 2, 370, H - 48) + lado_texto
+
+    def pie(margen, ancho, ancho_tarjeta):
+        """Etiquetas y, si lo tiene, el botón pegado al borde derecho de la tarjeta."""
+        if "boton" not in proyecto:
+            return etiquetas(margen, H - 46, ancho)
+        w = ancho_boton(10, 14, 14)
+        if ancho_tarjeta:
+            svg = boton(ancho_tarjeta - margen - w, H - 46, 28, 10, 14, 14)
+        else:  # la tarjeta ocupa el 100 %: se mide desde su borde derecho
+            svg = f'<svg x="100%" overflow="visible">{boton(-margen - w, H - 46, 28, 10, 14, 14)}</svg>'
+        return etiquetas(margen, H - 46, ancho - w - 8) + svg
 
     def dibujar(minimo):
         if minimo == EN_HORIZONTAL:
-            return destacada()
+            return horizontal()
         en_columna = minimo == ANCHO_IZQUIERDA  # deja libre a su derecha el hueco entre columnas
         w, dentro, centro = (ANCHO_DERECHA, ANCHO_DERECHA - 2, ANCHO_DERECHA / 2) if en_columna else ("100%", "100% - 2px", "50%")
         amplia = minimo >= ANCHO_DERECHA
@@ -515,13 +579,16 @@ def tarjeta(f, t, proyecto, foto, columna):
             fondo(w)
             + lz.caja(1, 1, dentro, panel + 8, 7, t["panel"])
             + lz.caja(1, panel + 1, dentro, 10, 0, t["tarjeta"])
-            + foto_en(centro, panel / 2 + 1, ancho_foto, panel - 24)
+            + foto_en(centro, panel / 2 + 1, min(ancho_foto, ancho - 16), panel - 24)
             + lz.texto(margen, panel + 16, 28, proyecto["titulo"], 20, 600, t["titulo"])
             + texto
-            + etiquetas(margen, H - 46, ancho)
+            + pie(margen, ancho, ANCHO_DERECHA if en_columna else None)
         )
 
-    lz.composiciones({"destacada": [EN_HORIZONTAL, *ANCHOS], "izquierda": [ANCHO_IZQUIERDA, *ANCHOS[1:]], "derecha": ANCHOS}[columna], dibujar)
+    # Entre móvil y escritorio, las anchas miden lo mismo que las de columna, para que queden alineadas.
+    anchas = [EN_HORIZONTAL, ANCHO_IZQUIERDA, *ANCHOS]
+    anchos = {"destacada": anchas, "ancha": anchas, "izquierda": [ANCHO_IZQUIERDA, *ANCHOS[1:]], "derecha": ANCHOS}
+    lz.composiciones(anchos[columna], dibujar)
     return lz.svg(proyecto["titulo"])
 
 
@@ -539,11 +606,13 @@ def readme():
     puntos = " ".join(ACTUAL["puntos"])
     antes = " ".join(f"{fechas}: {puesto}. {lugar}." for fechas, puesto, lugar in ANTES)
     botones = "&nbsp;\n".join(imagen(f"boton-{archivo}", 'height="44"', texto, enlace) for archivo, texto, _, _, enlace in BOTONES)
+    medida = {"destacada": ANCHO_DESTACADA, "ancha": ANCHO_DESTACADA, "izquierda": ANCHO_IZQUIERDA, "derecha": ANCHO_DERECHA}
     proyectos = "\n".join(
         imagen(
             f"proyecto-{p['archivo']}",
-            f'width="{ANCHO_DESTACADA if i == 0 else ANCHO_IZQUIERDA if i % 2 else ANCHO_DERECHA}" align="top"',
-            f"{p['titulo']}. {p.get('largo', p['texto'])} {', '.join(p['etiquetas'])}.",
+            f'width="{medida[columna_de(i)]}" align="top"',
+            f"{p['titulo']}. {p.get('largo', p['texto'])} {', '.join(p['etiquetas'])}."
+            + (f" {p['boton']}." if "boton" in p else ""),
             p["enlace"],
         )
         for i, p in enumerate(PROYECTOS)
@@ -586,8 +655,7 @@ def main():
         for archivo, texto, icono, estilo, _ in BOTONES:
             bloques[f"boton-{archivo}"] = boton(f, t, texto, icono, estilo)
         for i, (proyecto, foto) in enumerate(zip(PROYECTOS, fotos)):
-            columna = "destacada" if i == 0 else "izquierda" if i % 2 else "derecha"
-            bloques[f"proyecto-{proyecto['archivo']}"] = tarjeta(f, t, proyecto, foto, columna)
+            bloques[f"proyecto-{proyecto['archivo']}"] = tarjeta(f, t, proyecto, foto, columna_de(i))
         archivos |= {f"assets/{nombre}-{tema}.svg": svg for nombre, svg in bloques.items()}
 
     if desbordes:
