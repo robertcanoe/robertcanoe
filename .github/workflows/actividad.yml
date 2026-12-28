@@ -1,0 +1,53 @@
+name: Actualizar la actividad
+
+# Cada noche recoge las cifras de GitHub y, si han cambiado, rehace la tarjeta del perfil.
+# Los commits salen como github-actions, así que no cuentan como actividad propia.
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/actividad.yml, scripts/actividad.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actividad
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Recoger las cifras
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/actividad.py
+
+      - name: Mirar si han cambiado
+        id: cambios
+        run: |
+          if [ -n "$(git status --porcelain datos)" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Rehacer la tarjeta
+        if: steps.cambios.outputs.hay == 'si'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet uharfbuzz==0.57.0 fonttools==4.69.1 brotli==1.2.1 pillow==13.0.0
+          npm pack --silent @fontsource-variable/onest@5.3.2 --pack-destination "$RUNNER_TEMP"
+          tar xzf "$RUNNER_TEMP"/fontsource-variable-onest-5.3.2.tgz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/venv/bin/python" scripts/generar.py --actividad "$RUNNER_TEMP/package/files/onest-latin-wght-normal.woff2"
+
+      - name: Guardar
+        if: steps.cambios.outputs.hay == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets datos
+          git commit -m "Actualiza las cifras de actividad"
+          git push

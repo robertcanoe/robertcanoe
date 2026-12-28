@@ -61,6 +61,13 @@ def main():
 
     anterior = json.loads(DESTINO.read_text(encoding="utf-8")) if DESTINO.exists() else {}
     nuevo = json.loads(json.dumps(datos))  # con listas en vez de tuplas, como el fichero
+    # Si de pronto salen muchas menos cosas, lo más probable es que la búsqueda haya fallado.
+    if anterior and (nuevo["commits"] < 0.9 * anterior["commits"] or nuevo["repos"] < 0.5 * anterior["repos"]):
+        sys.exit(
+            f"Las cifras bajan de golpe ({anterior['commits']} → {nuevo['commits']} commits, "
+            f"{anterior['repos']} → {nuevo['repos']} repositorios) y no se guardan. "
+            f"Si es correcto, borra datos/{DESTINO.name} y vuelve a ejecutarlo."
+        )
     if {k: v for k, v in anterior.items() if k != "fecha"} == {k: v for k, v in nuevo.items() if k != "fecha"}:
         print("Sin cambios en la actividad.")
         return

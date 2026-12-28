@@ -4,6 +4,7 @@ Genera el README del perfil y sus imágenes (assets/) con el diseño de robertca
 
     pip install uharfbuzz fonttools brotli pillow
     python3 scripts/generar.py ../mi-portfolio
+    python3 scripts/generar.py --actividad onest-latin-wght-normal.woff2   # solo la tarjeta de actividad
 
 El argumento es la carpeta del portfolio con `pnpm install` hecho: de ahí salen la
 tipografía (Onest) y las portadas de los proyectos. Las cifras de la tarjeta de actividad salen
@@ -610,6 +611,28 @@ def tarjeta(f, t, proyecto, foto, columna):
 ALTO_ACTIVIDAD = 320
 
 
+def leyenda(f, nombres, ancho):
+    """Posición (x, línea) de cada lenguaje de la leyenda al repartirlos en `ancho` píxeles."""
+    posiciones, x, linea = [], 0, 0
+    for nombre in nombres:
+        w = 14 + f.ancho(nombre, 14, 500)
+        if x and x + w > ancho:
+            x, linea = 0, linea + 1
+        posiciones.append((x, linea))
+        x += w + 16
+    return posiciones
+
+
+def recortar_lenguajes(f, lenguajes):
+    """Si la leyenda no cabe en tres líneas en el móvil más estrecho, junta los últimos en "Otros"."""
+    for n in range(len(lenguajes), 0, -1):
+        resto = sum(v for _, v in lenguajes[n:])
+        lista = lenguajes[:n] + ([["Otros", resto]] if resto else [])
+        if leyenda(f, [nombre for nombre, _ in lista], ANCHOS[-1] - 32)[-1][1] < 3:
+            return lista
+    return []
+
+
 def actividad(f, t, datos):
     """Una tarjeta ancha con las cifras de GitHub y los lenguajes."""
     H = ALTO_ACTIVIDAD
@@ -620,7 +643,7 @@ def actividad(f, t, datos):
         (datos["prs"], "PRs fusionados"),
         (datos["repos"], "repos públicos"),
     ]
-    lenguajes = datos["lenguajes"]
+    lenguajes = recortar_lenguajes(f, datos["lenguajes"])
     total = sum(n for _, n in lenguajes)
     fecha = "/".join(reversed(datos["fecha"].split("-")))
 
@@ -647,15 +670,11 @@ def actividad(f, t, datos):
             x += ancho
         o.append("</g>")
         y += 20
-        x = margen
-        for nombre, _ in lenguajes:
-            ancho = 14 + f.ancho(nombre, 14, 500)
-            if x + ancho > margen + interior:
-                x, y = margen, y + 24
-            o.append(f'<circle cx="{x + 4:.2f}" cy="{y + 12}" r="4" fill="{LENGUAJES.get(nombre, t["punto"])}"/>')
-            o.append(lz.texto(x + 14, y, 24, nombre, 14, 500, t["texto"]))
-            x += ancho + 16
-        y += 32
+        for (nombre, _), (dx, linea) in zip(lenguajes, leyenda(f, [n for n, _ in lenguajes], interior)):
+            x, arriba = margen + dx, y + 24 * linea
+            o.append(f'<circle cx="{x + 4:.2f}" cy="{arriba + 12}" r="4" fill="{LENGUAJES.get(nombre, t["punto"])}"/>')
+            o.append(lz.texto(x + 14, arriba, 24, nombre, 14, 500, t["texto"]))
+        y = arriba + 32
         o.append(lz.texto(margen, y, 20, f"Repositorios públicos · {fecha}", 14, 400, t["suave"]))
         comprobar("actividad", minimo, y + 20, H - 6)
         return "".join(o)
@@ -729,29 +748,37 @@ def readme(datos):
 
 
 def main():
-    if len(sys.argv) != 2:
+    argumentos = sys.argv[1:]
+    if len(argumentos) == 2 and argumentos[0] == "--actividad":
+        portfolio, fuente = None, Path(argumentos[1])
+    elif len(argumentos) == 1:
+        portfolio = Path(argumentos[0])
+        fuente = portfolio / "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2"
+    else:
         sys.exit(__doc__)
-    portfolio, raiz = Path(sys.argv[1]), Path(__file__).resolve().parent.parent
-    f = Fuente(portfolio / "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2")
-    portadas = portfolio / "public/assets/images/projects"
-
+    raiz = Path(__file__).resolve().parent.parent
+    f = Fuente(fuente)
     datos = json.loads((raiz / "datos" / "actividad.json").read_text(encoding="utf-8"))
+
     archivos = {"README.md": readme(datos)}
     for tema, t in TEMAS.items():
         bloques = {
-            "cabecera": cabecera(f, t),
-            "titulo-experiencia": titulo(f, t, "Formación y Experiencia"),
-            "titulo-proyectos": titulo(f, t, "Proyectos"),
             "titulo-actividad": titulo(f, t, "Actividad en GitHub"),
             "actividad": actividad(f, t, datos),
-            "experiencia-actual": experiencia_actual(f, t),
-            "experiencia-antes": experiencia_antes(f, t),
         }
-        for archivo, texto, icono, estilo, _ in BOTONES:
-            bloques[f"boton-{archivo}"] = boton(f, t, texto, icono, estilo)
-        for i, proyecto in enumerate(PROYECTOS):
-            foto = portada(portadas / f"img_{proyecto['archivo']}-{tema}.webp")
-            bloques[f"proyecto-{proyecto['archivo']}"] = tarjeta(f, t, proyecto, foto, columna_de(i))
+        if portfolio:  # el resto del perfil
+            bloques |= {
+                "cabecera": cabecera(f, t),
+                "titulo-experiencia": titulo(f, t, "Formación y Experiencia"),
+                "titulo-proyectos": titulo(f, t, "Proyectos"),
+                "experiencia-actual": experiencia_actual(f, t),
+                "experiencia-antes": experiencia_antes(f, t),
+            }
+            for archivo, texto, icono, estilo, _ in BOTONES:
+                bloques[f"boton-{archivo}"] = boton(f, t, texto, icono, estilo)
+            for i, proyecto in enumerate(PROYECTOS):
+                foto = portada(portfolio / "public/assets/images/projects" / f"img_{proyecto['archivo']}-{tema}.webp")
+                bloques[f"proyecto-{proyecto['archivo']}"] = tarjeta(f, t, proyecto, foto, columna_de(i))
         archivos |= {f"assets/{nombre}-{tema}.svg": svg for nombre, svg in bloques.items()}
 
     if desbordes:
