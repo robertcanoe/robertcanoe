@@ -70,8 +70,8 @@ ANTES = [  # fechas, puesto, lugar
     ("Septiembre 2024 - Junio 2026", "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)", "IES Gran Capitán"),
 ]
 
-# El primero sale destacado a todo el ancho y el resto en dos columnas; si el último se queda solo
-# en su fila, también ocupa todo el ancho.
+# Como en el portfolio: el primero sale a todo el ancho y el resto en dos columnas; si el último se
+# queda solo en su fila, también va a todo el ancho.
 #   archivo    nombre de su portada en el portfolio: img_<archivo>-light.webp y -dark.webp
 #   texto      en las columnas (dos líneas) y en el móvil (tres); si no cabe, el script avisa
 #   largo      en las tarjetas anchas, en el escritorio (opcional)
@@ -116,6 +116,16 @@ PROYECTOS = [
         "boton": "Jugar",
         "texto": "Escape room en el navegador para aprender Linux: ocho misiones con comandos de verdad.",
         "etiquetas": ["JavaScript", "HTML", "CSS"],
+    },
+    {
+        "archivo": "brewscada",
+        "titulo": "BrewScada",
+        "enlace": f"{GITHUB}/BrewScada",
+        "texto": "Simulador de una planta cervecera para Windows, al estilo de una sala de control.",
+        "largo": "Simulador de una planta cervecera para Windows, al estilo de una sala de control: sigue cada lote "
+        "desde la malta hasta la botella, lleva la cuenta de las materias primas y guarda el registro de "
+        "producción en MongoDB.",
+        "etiquetas": ["C#", ".NET", "WinForms", "MongoDB"],
     },
 ]
 
@@ -467,7 +477,7 @@ def experiencia_antes(f, t):
 
 ALTO_TARJETA, SEPARACION = 360, 20
 ANCHO_IZQUIERDA, ANCHO_DERECHA = 420, 404  # la izquierda incluye el hueco entre columnas
-ANCHO_DESTACADA = ANCHO_IZQUIERDA + 4 + ANCHO_DERECHA  # los 4 son el espacio entre las dos imágenes
+ANCHO_TOTAL = ANCHO_IZQUIERDA + 4 + ANCHO_DERECHA  # los 4 son el espacio entre las dos imágenes
 EN_HORIZONTAL = 780  # desde este ancho, las anchas llevan la portada al lado del texto
 
 
@@ -480,16 +490,14 @@ def portada(ruta, ancho=900):
 
 
 def columna_de(i):
-    """La primera va destacada y el resto en dos columnas; si la última queda sola, a todo el ancho."""
-    if i == 0:
-        return "destacada"
-    if i % 2 and i == len(PROYECTOS) - 1:
+    """La primera va a todo el ancho y el resto en dos columnas; si la última queda sola, también a lo ancho."""
+    if i == 0 or (i % 2 and i == len(PROYECTOS) - 1):
         return "ancha"
     return "izquierda" if i % 2 else "derecha"
 
 
 def tarjeta(f, t, proyecto, foto, columna):
-    """`columna`: "destacada", "ancha", "izquierda" o "derecha"."""
+    """`columna`: "ancha", "izquierda" o "derecha"."""
     iw, ih, datos = foto
     radio = 16  # en píxeles de la portada: unos 5 o 6 en pantalla
     H = ALTO_TARJETA
@@ -534,29 +542,24 @@ def tarjeta(f, t, proyecto, foto, columna):
         )
 
     def horizontal():
-        """Texto y portada en paralelo. La destacada lleva la portada a la izquierda; la ancha, a la derecha."""
-        derecha = columna == "ancha"
+        """La portada a la izquierda y el texto a la derecha."""
         largo = proyecto.get("largo", proyecto["texto"])
         extra = 20 + 44 if "boton" in proyecto else 0
         _, h = lz.parrafo(24, 0, 356, 26, largo, 16, 400, t["texto"])
         y = round((H - 82 - h - extra) / 2)
+        comprobar(proyecto["archivo"], EN_HORIZONTAL, 82 + h + extra, H - 48)
         texto = lz.texto(24, y, 28, proyecto["titulo"], 20, 600, t["titulo"])
         texto += lz.parrafo(24, y + 38, 356, 26, largo, 16, 400, t["texto"])[0] + etiquetas(24, y + 54 + h, 366)
         if extra:
             texto += boton(24, y + 54 + h + 28 + 20, 44, 16, 16, 16)
-        if derecha:
-            panel = (
-                f'<rect x="50%" y="1" style="width:calc(50% - 1px)" height="{H - 2}" rx="7" fill="{t["panel"]}"/>'
-                f'<svg x="50%" overflow="visible"><rect y="1" width="9" height="{H - 2}" fill="{t["panel"]}"/></svg>'
-            )
-        else:
-            panel = (
-                f'<rect x="1" y="1" style="width:50%" height="{H - 2}" rx="7" fill="{t["panel"]}"/>'
-                f'<svg x="50%" overflow="visible"><rect x="-9" y="1" width="9" height="{H - 2}" fill="{t["panel"]}"/>'
-                f'<rect y="1" width="9" height="{H - 2}" fill="{t["tarjeta"]}"/></svg>'
-            )
-        lado_texto = texto if derecha else f'<svg x="50%" overflow="visible">{texto}</svg>'
-        return fondo("100%") + panel + foto_en("75%" if derecha else "25%", H / 2, 370, H - 48) + lado_texto
+        return (
+            fondo("100%")
+            + f'<rect x="1" y="1" style="width:50%" height="{H - 2}" rx="7" fill="{t["panel"]}"/>'
+            + f'<svg x="50%" overflow="visible"><rect x="-9" y="1" width="9" height="{H - 2}" fill="{t["panel"]}"/>'
+            + f'<rect y="1" width="9" height="{H - 2}" fill="{t["tarjeta"]}"/></svg>'
+            + foto_en("25%", H / 2, 370, H - 48)
+            + f'<svg x="50%" overflow="visible">{texto}</svg>'
+        )
 
     def pie(margen, ancho, ancho_tarjeta):
         """Etiquetas y, si lo tiene, el botón pegado al borde derecho de la tarjeta."""
@@ -591,8 +594,7 @@ def tarjeta(f, t, proyecto, foto, columna):
         )
 
     # Entre móvil y escritorio, las anchas miden lo mismo que las de columna, para que queden alineadas.
-    anchas = [EN_HORIZONTAL, ANCHO_IZQUIERDA, *ANCHOS]
-    anchos = {"destacada": anchas, "ancha": anchas, "izquierda": [ANCHO_IZQUIERDA, *ANCHOS[1:]], "derecha": ANCHOS}
+    anchos = {"ancha": [EN_HORIZONTAL, ANCHO_IZQUIERDA, *ANCHOS], "izquierda": [ANCHO_IZQUIERDA, *ANCHOS[1:]], "derecha": ANCHOS}
     lz.composiciones(anchos[columna], dibujar)
     return lz.svg(proyecto["titulo"])
 
@@ -611,7 +613,7 @@ def readme():
     puntos = " ".join(ACTUAL["puntos"])
     antes = " ".join(f"{fechas}: {puesto}. {lugar}." for fechas, puesto, lugar in ANTES)
     botones = "&nbsp;\n".join(imagen(f"boton-{archivo}", 'height="44"', texto, enlace) for archivo, texto, _, _, enlace in BOTONES)
-    medida = {"destacada": ANCHO_DESTACADA, "ancha": ANCHO_DESTACADA, "izquierda": ANCHO_IZQUIERDA, "derecha": ANCHO_DERECHA}
+    medida = {"ancha": ANCHO_TOTAL, "izquierda": ANCHO_IZQUIERDA, "derecha": ANCHO_DERECHA}
     proyectos = "\n".join(
         imagen(
             f"proyecto-{p['archivo']}",
