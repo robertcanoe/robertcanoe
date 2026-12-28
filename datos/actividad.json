@@ -1,24 +1,36 @@
 {
   "fecha": "2026-12-28",
-  "commits": 1353,
-  "ultimo_anio": 988,
+  "commits": 1812,
+  "ultimo_anio": 1353,
   "prs": 77,
-  "repos": 16,
+  "repos": 32,
   "lenguajes": [
     [
       "C#",
-      6
+      7
+    ],
+    [
+      "PHP",
+      5
+    ],
+    [
+      "JavaScript",
+      4
+    ],
+    [
+      "TypeScript",
+      3
     ],
     [
       "Python",
-      2
+      3
     ],
     [
       "Astro",
-      1
+      2
     ],
     [
-      "C++",
+      "Swift",
       1
     ],
     [
@@ -30,16 +42,27 @@
       1
     ],
     [
-      "JavaScript",
+      "C++",
       1
     ],
     [
-      "Swift",
-      1
-    ],
-    [
-      "TypeScript",
+      "Shell",
       1
     ]
-  ]
+  ],
+  "privados": {
+    "commits": 458,
+    "ultimo_anio": 364,
+    "prs": 0,
+    "repos": 16,
+    "lenguajes": {
+      "Astro": 1,
+      "C#": 1,
+      "JavaScript": 3,
+      "PHP": 5,
+      "Python": 1,
+      "Shell": 1,
+      "TypeScript": 2
+    }
+  }
 }

@@ -2,6 +2,8 @@ name: Actualizar la actividad
 
 # Cada noche recoge las cifras de GitHub y, si han cambiado, rehace la tarjeta del perfil.
 # Los commits salen como github-actions, así que no cuentan como actividad propia.
+# Para que cuente los repositorios privados hace falta el secreto TOKEN_ACTIVIDAD: un token
+# de solo lectura. Sin él, la parte privada se queda como estaba.
 
 on:
   schedule:
@@ -26,7 +28,7 @@ jobs:
 
       - name: Recoger las cifras
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.TOKEN_ACTIVIDAD || github.token }}
         run: python3 scripts/actividad.py
 
       - name: Mirar si han cambiado

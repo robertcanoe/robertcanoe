@@ -173,7 +173,8 @@ ICONOS = {  # 24×24, los del portfolio
 LENGUAJES = {  # los colores que usa GitHub
     "C#": "#178600", "Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
     "Swift": "#F05138", "Kotlin": "#A97BFF", "Java": "#b07219", "C++": "#f34b7d",
-    "HTML": "#e34c26", "CSS": "#663399", "Astro": "#ff5a03",
+    "HTML": "#e34c26", "CSS": "#663399", "Astro": "#ff5a03", "PHP": "#4F5D95", "Shell": "#89e051",
+    "Vue": "#41b883", "Go": "#00ADD8", "Rust": "#dea584", "Dart": "#00B4AB", "SCSS": "#c6538c",
 }
 
 # Movimiento: los mismos tiempos del portfolio. Sin animaciones, o con movimiento reducido,
@@ -641,11 +642,12 @@ def actividad(f, t, datos):
         (datos["commits"], "commits"),
         (datos["ultimo_anio"], "en el último año"),
         (datos["prs"], "PRs fusionados"),
-        (datos["repos"], "repos públicos"),
+        (datos["repos"], "repositorios" if datos.get("privados") else "repos públicos"),
     ]
     lenguajes = recortar_lenguajes(f, datos["lenguajes"])
     total = sum(n for _, n in lenguajes)
     fecha = "/".join(reversed(datos["fecha"].split("-")))
+    alcance = "Públicos y privados" if datos.get("privados") else "Repositorios públicos"
 
     def contenido(minimo, w, margen, interior, columnas, y, tam, alto_cifra):
         """Las cifras en `columnas`, una raya, la barra de lenguajes, su leyenda y la fecha."""
@@ -675,7 +677,7 @@ def actividad(f, t, datos):
             o.append(f'<circle cx="{x + 4:.2f}" cy="{arriba + 12}" r="4" fill="{LENGUAJES.get(nombre, t["punto"])}"/>')
             o.append(lz.texto(x + 14, arriba, 24, nombre, 14, 500, t["texto"]))
         y = arriba + 32
-        o.append(lz.texto(margen, y, 20, f"Repositorios públicos · {fecha}", 14, 400, t["suave"]))
+        o.append(lz.texto(margen, y, 20, f"{alcance} · {fecha}", 14, 400, t["suave"]))
         comprobar("actividad", minimo, y + 20, H - 6)
         return "".join(o)
 
@@ -711,7 +713,7 @@ def readme(datos):
     cifras = (
         f"Actividad en GitHub a {'/'.join(reversed(datos['fecha'].split('-')))}: {datos['commits']} commits "
         f"({datos['ultimo_anio']} en el último año), {datos['prs']} pull requests fusionados y "
-        f"{datos['repos']} repositorios públicos. Lenguajes: {', '.join(n for n, _ in datos['lenguajes'])}."
+        f"{datos['repos']} repositorios{' (públicos y privados)' if datos.get('privados') else ' públicos'}. Lenguajes: {', '.join(n for n, _ in datos['lenguajes'])}."
     )
     medida = {"ancha": ANCHO_TOTAL, "izquierda": ANCHO_IZQUIERDA, "derecha": ANCHO_DERECHA}
     proyectos = "\n".join(
