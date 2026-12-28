@@ -22,3 +22,7 @@
 <a href="https://github.com/robertcanoe/BrewScada"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-brewscada-dark.svg"><img src="assets/proyecto-brewscada-light.svg" width="828" align="top" alt="BrewScada. Simulador de una planta cervecera para Windows, al estilo de una sala de control: sigue cada lote desde la malta hasta la botella, lleva la cuenta de las materias primas y guarda el registro de producción en MongoDB. C#, .NET, WinForms, MongoDB."></picture></a>
 
 Código del [Museo Etnológico](https://github.com/robertcanoe/museo-etnologico-web) y de [Escape Terminal](https://github.com/robertcanoe/escape-terminal).
+
+---
+
+[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/robertcanoe?cardType=github&theme=tokyonight&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)

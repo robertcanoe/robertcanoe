@@ -133,6 +133,11 @@ CIERRE = (  # Markdown
     f"Código del [Museo Etnológico]({GITHUB}/museo-etnologico-web) y de [Escape Terminal]({GITHUB}/escape-terminal)."
 )
 
+ESTADISTICAS = (  # Markdown: tarjeta de actividad de un servicio externo; va al final
+    "[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/robertcanoe"
+    "?cardType=github&theme=tokyonight&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)"
+)
+
 # ───────────────────────────────── Diseño ──────────────────────────────────
 # Los colores del portfolio: escala slate, un azul y el verde de estado (Tailwind).
 
@@ -640,6 +645,10 @@ def readme():
 {proyectos}
 
 {CIERRE}
+
+---
+
+{ESTADISTICAS}
 """
 
 
