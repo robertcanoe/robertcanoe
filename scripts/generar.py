@@ -6,7 +6,7 @@ Genera el README del perfil y sus imágenes (assets/) con el diseño de robertca
     python3 scripts/generar.py ../mi-portfolio
 
 El argumento es la carpeta del portfolio con `pnpm install` hecho: de ahí salen la
-tipografía (Onest) y las capturas de los proyectos.
+tipografía (Onest) y las portadas de los proyectos.
 
 Para cambiar un texto, edita "Contenido" aquí abajo y vuelve a ejecutarlo. No edites
 README.md a mano: se sobrescribe.
@@ -71,52 +71,56 @@ ANTES = [  # fechas, puesto, lugar
 ]
 
 # El primero sale destacado a todo el ancho y el resto en dos columnas; si el último se queda solo
-# en su fila, también ocupa todo el ancho. `largo` es el texto de las tarjetas anchas en el
-# escritorio y `boton`, el de un botón para lo que abre la tarjeta. Las etiquetas que no caben en
-# el móvil se omiten.
+# en su fila, también ocupa todo el ancho.
+#   archivo    nombre de su portada en el portfolio: img_<archivo>-light.webp y -dark.webp
+#   texto      en las columnas (dos líneas) y en el móvil (tres); si no cabe, el script avisa
+#   largo      en las tarjetas anchas, en el escritorio (opcional)
+#   etiquetas  las que no caben se omiten
+#   boton      si la tarjeta abre algo publicado y no el repositorio (opcional)
 PROYECTOS = [
+    {
+        "archivo": "dock",
+        "titulo": "Dock",
+        "enlace": f"{GITHUB}/Dock",
+        "texto": "App para iPhone: la batería de tus dispositivos y el control de luces, aires y timbre.",
+        "largo": "App para iPhone que reúne la batería y las actualizaciones de tus dispositivos y el control de "
+        "las luces, los aires y el timbre de casa. Hecha en SwiftUI, sin cuentas, sin anuncios y sin dependencias.",
+        "etiquetas": ["Swift", "SwiftUI", "iOS", "Bluetooth"],
+    },
     {
         "archivo": "factudesk",
         "titulo": "FactuDesk",
         "enlace": f"{GITHUB}/FactuDesk",
-        "captura": "img_project4b.webp",
         "texto": "Facturación de escritorio para un autónomo, con registro VERI*FACTU y app de Android.",
-        "largo": "Programa de facturación de escritorio, de uso propio: facturas, presupuestos, cobros y "
-        "registro VERI*FACTU para un autónomo. Con app de Android para consultar facturas y apuntar cobros.",
         "etiquetas": ["C#", ".NET", "Avalonia", "SQLite", "Kotlin"],
     },
     {
         "archivo": "obd-carscan",
         "titulo": "OBD CarScan",
         "enlace": f"{GITHUB}/obd-carscan",
-        "captura": "img_project5.webp",
-        "texto": "Diagnóstico de un BMW 320d E90 desde Linux: averías explicadas en español y datos del motor en vivo.",
+        "texto": "Diagnóstico para mi coche, un BMW 320d E90: averías explicadas y datos del motor en vivo.",
         "etiquetas": ["C#", ".NET", "React", "TypeScript"],
     },
     {
         "archivo": "museo-etnologico",
-        "titulo": "Museo Etnológico Web",
-        "enlace": f"{GITHUB}/museo-etnologico-web",
-        "captura": "img_project3.webp",
-        "texto": "Sitio web oficial del Museo Etnológico de Almodóvar del Río, en producción con dominio propio.",
-        "etiquetas": ["Next.js", "React", "TypeScript"],
+        "titulo": "Museo Etnológico",
+        "enlace": "https://museoetnologico.es",
+        "boton": "Ver web",
+        "texto": "Web oficial del museo de Almodóvar del Río, en producción con dominio propio.",
+        "etiquetas": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     },
     {
         "archivo": "escape-terminal",
-        "titulo": "Escape de la Terminal",
+        "titulo": "Escape Terminal",
         "enlace": "https://robertcanoe.github.io/escape-terminal/",
         "boton": "Jugar",
-        "captura": "img_project2.webp",
-        "texto": "Juego tipo escape room para aprender comandos de Linux desde la línea de comandos.",
-        "largo": "Juego educativo tipo escape room para aprender comandos de Linux de forma inmersiva, "
-        "directamente desde la línea de comandos.",
+        "texto": "Escape room en el navegador para aprender Linux: ocho misiones con comandos de verdad.",
         "etiquetas": ["JavaScript", "HTML", "CSS"],
     },
 ]
 
 CIERRE = (  # Markdown
-    f"También: [BrewScada]({GITHUB}/BrewScada), un SCADA para una planta cervecera, y el "
-    f"[código de Escape de la Terminal]({GITHUB}/escape-terminal)."
+    f"Código del [Museo Etnológico]({GITHUB}/museo-etnologico-web) y de [Escape Terminal]({GITHUB}/escape-terminal)."
 )
 
 # ───────────────────────────────── Diseño ──────────────────────────────────
@@ -461,17 +465,17 @@ def experiencia_antes(f, t):
     return lz.svg("Formación y prácticas")
 
 
-ALTO_TARJETA, SEPARACION = 340, 20
+ALTO_TARJETA, SEPARACION = 360, 20
 ANCHO_IZQUIERDA, ANCHO_DERECHA = 420, 404  # la izquierda incluye el hueco entre columnas
 ANCHO_DESTACADA = ANCHO_IZQUIERDA + 4 + ANCHO_DERECHA  # los 4 son el espacio entre las dos imágenes
-EN_HORIZONTAL = 780  # desde este ancho, la destacada lleva la captura a la izquierda del texto
+EN_HORIZONTAL = 780  # desde este ancho, las anchas llevan la portada al lado del texto
 
 
-def captura(ruta, ancho=800):
+def portada(ruta, ancho=900):
     im = Image.open(ruta).convert("RGB")
     im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
     datos = io.BytesIO()
-    im.save(datos, "WEBP", quality=82, method=6)
+    im.save(datos, "WEBP", quality=84, method=6)
     return ancho, im.height, base64.b64encode(datos.getvalue()).decode()
 
 
@@ -487,20 +491,21 @@ def columna_de(i):
 def tarjeta(f, t, proyecto, foto, columna):
     """`columna`: "destacada", "ancha", "izquierda" o "derecha"."""
     iw, ih, datos = foto
+    radio = 16  # en píxeles de la portada: unos 5 o 6 en pantalla
     H = ALTO_TARJETA
     lz = Lienzo(f, t, H + SEPARACION)
     lz.defs.append(
-        f'<clipPath id="r"><rect width="{iw}" height="{ih}" rx="14"/></clipPath>'
+        f'<clipPath id="r"><rect width="{iw}" height="{ih}" rx="{radio}"/></clipPath>'
         f'<image id="i" width="{iw}" height="{ih}" clip-path="url(#r)" href="data:image/webp;base64,{datos}"/>'
     )
 
     def foto_en(cx, cy, ancho, alto):
-        """La captura entera, sin recortar, centrada en (cx, cy). `cx` admite "50%"."""
+        """La portada entera, sin recortar, centrada en (cx, cy). `cx` admite "50%"."""
         s = min(ancho / iw, alto / ih)
         w, h = iw * s, ih * s
         return (
             f'<svg x="{cx}" overflow="visible"><g transform="translate({-w / 2:.2f} {cy - h / 2:.2f})"><use href="#i" transform="scale({s:.5f})"/>'
-            f'<rect x="-.5" y="-.5" width="{w + 1:.2f}" height="{h + 1:.2f}" rx="{14 * s + 0.5:.2f}" fill="none" stroke="{t["marco"]}"/></g></svg>'
+            f'<rect x="-.5" y="-.5" width="{w + 1:.2f}" height="{h + 1:.2f}" rx="{radio * s + 0.5:.2f}" fill="none" stroke="{t["marco"]}"/></g></svg>'
         )
 
     def etiquetas(x, y, ancho):
@@ -529,7 +534,7 @@ def tarjeta(f, t, proyecto, foto, columna):
         )
 
     def horizontal():
-        """Texto y captura en paralelo. La destacada lleva la captura a la izquierda; la ancha, a la derecha."""
+        """Texto y portada en paralelo. La destacada lleva la portada a la izquierda; la ancha, a la derecha."""
         derecha = columna == "ancha"
         largo = proyecto.get("largo", proyecto["texto"])
         extra = 20 + 44 if "boton" in proyecto else 0
@@ -570,17 +575,17 @@ def tarjeta(f, t, proyecto, foto, columna):
         en_columna = minimo == ANCHO_IZQUIERDA  # deja libre a su derecha el hueco entre columnas
         w, dentro, centro = (ANCHO_DERECHA, ANCHO_DERECHA - 2, ANCHO_DERECHA / 2) if en_columna else ("100%", "100% - 2px", "50%")
         amplia = minimo >= ANCHO_DERECHA
-        panel, margen, ancho_foto = (160, 20, 330) if amplia else (156, 16, 252)
+        panel, margen = (210, 20) if amplia else (186, 16)
         tam, interlineado = (16, 24) if minimo > ANCHOS[-1] else (15, 22)
         ancho = min(minimo, ANCHO_DERECHA) - 2 * margen
-        texto, h = lz.parrafo(margen, panel + 48, ancho, interlineado, proyecto["texto"], tam, 400, t["texto"])
-        comprobar(proyecto["archivo"], minimo, panel + 48 + h, H - 46 - 10)
+        texto, h = lz.parrafo(margen, panel + 44, ancho, interlineado, proyecto["texto"], tam, 400, t["texto"])
+        comprobar(proyecto["archivo"], minimo, panel + 44 + h, H - 46 - 10)
         return (
             fondo(w)
             + lz.caja(1, 1, dentro, panel + 8, 7, t["panel"])
             + lz.caja(1, panel + 1, dentro, 10, 0, t["tarjeta"])
-            + foto_en(centro, panel / 2 + 1, min(ancho_foto, ancho - 16), panel - 24)
-            + lz.texto(margen, panel + 16, 28, proyecto["titulo"], 20, 600, t["titulo"])
+            + foto_en(centro, panel / 2 + 1, min(minimo, ANCHO_DERECHA) - 24, panel - 24)
+            + lz.texto(margen, panel + 13, 28, proyecto["titulo"], 20, 600, t["titulo"])
             + texto
             + pie(margen, ancho, ANCHO_DERECHA if en_columna else None)
         )
@@ -641,7 +646,7 @@ def main():
         sys.exit(__doc__)
     portfolio, raiz = Path(sys.argv[1]), Path(__file__).resolve().parent.parent
     f = Fuente(portfolio / "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2")
-    fotos = [captura(portfolio / "public/assets/images/projects" / p["captura"]) for p in PROYECTOS]
+    portadas = portfolio / "public/assets/images/projects"
 
     archivos = {"README.md": readme()}
     for tema, t in TEMAS.items():
@@ -654,7 +659,8 @@ def main():
         }
         for archivo, texto, icono, estilo, _ in BOTONES:
             bloques[f"boton-{archivo}"] = boton(f, t, texto, icono, estilo)
-        for i, (proyecto, foto) in enumerate(zip(PROYECTOS, fotos)):
+        for i, proyecto in enumerate(PROYECTOS):
+            foto = portada(portadas / f"img_{proyecto['archivo']}-{tema}.webp")
             bloques[f"proyecto-{proyecto['archivo']}"] = tarjeta(f, t, proyecto, foto, columna_de(i))
         archivos |= {f"assets/{nombre}-{tema}.svg": svg for nombre, svg in bloques.items()}
 
