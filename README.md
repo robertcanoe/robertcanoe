@@ -23,6 +23,6 @@
 
 Código del [Museo Etnológico](https://github.com/robertcanoe/museo-etnologico-web) y de [Escape Terminal](https://github.com/robertcanoe/escape-terminal).
 
----
+<h3><a href="https://github.com/robertcanoe?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-actividad-dark.svg"><img src="assets/titulo-actividad-light.svg" height="32" alt="Actividad en GitHub"></picture></a></h3>
 
-[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/robertcanoe?cardType=github&theme=tokyonight&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)
+<a href="https://github.com/robertcanoe?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-dark.svg"><img src="assets/actividad-light.svg" width="828" align="top" alt="Actividad en GitHub a 28/12/2026: 1352 commits (987 en el último año), 77 pull requests fusionados y 16 repositorios públicos. Lenguajes: C#, Python, Astro, C++, CSS, HTML, JavaScript, Swift, TypeScript."></picture></a>

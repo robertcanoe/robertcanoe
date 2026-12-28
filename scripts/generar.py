@@ -6,7 +6,8 @@ Genera el README del perfil y sus imágenes (assets/) con el diseño de robertca
     python3 scripts/generar.py ../mi-portfolio
 
 El argumento es la carpeta del portfolio con `pnpm install` hecho: de ahí salen la
-tipografía (Onest) y las portadas de los proyectos.
+tipografía (Onest) y las portadas de los proyectos. Las cifras de la tarjeta de actividad salen
+de datos/actividad.json, que se actualiza con scripts/actividad.py.
 
 Para cambiar un texto, edita "Contenido" aquí abajo y vuelve a ejecutarlo. No edites
 README.md a mano: se sobrescribe.
@@ -22,6 +23,7 @@ GitHub no admite CSS en un README, así que cada bloque es una imagen SVG:
 
 import base64
 import io
+import json
 import sys
 from functools import cache
 from html import escape
@@ -133,11 +135,6 @@ CIERRE = (  # Markdown
     f"Código del [Museo Etnológico]({GITHUB}/museo-etnologico-web) y de [Escape Terminal]({GITHUB}/escape-terminal)."
 )
 
-ESTADISTICAS = (  # Markdown: tarjeta de actividad de un servicio externo; va al final
-    "[![My Awesome Stats](https://awesome-github-stats.azurewebsites.net/user-stats/robertcanoe"
-    "?cardType=github&theme=tokyonight&fontFamily=&preferLogin=false)](https://git.io/awesome-stats-card)"
-)
-
 # ───────────────────────────────── Diseño ──────────────────────────────────
 # Los colores del portfolio: escala slate, un azul y el verde de estado (Tailwind).
 
@@ -170,6 +167,12 @@ ICONOS = {  # 24×24, los del portfolio
     "linkedin": '<path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/>',
     "portfolio": f'<path {TRAZO} d="m8 5-7 7 7 7M16 5l7 7-7 7"/>',
     "externo": f'<path {TRAZO} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>',
+}
+
+LENGUAJES = {  # los colores que usa GitHub
+    "C#": "#178600", "Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
+    "Swift": "#F05138", "Kotlin": "#A97BFF", "Java": "#b07219", "C++": "#f34b7d",
+    "HTML": "#e34c26", "CSS": "#663399", "Astro": "#ff5a03",
 }
 
 # Movimiento: los mismos tiempos del portfolio. Sin animaciones, o con movimiento reducido,
@@ -604,10 +607,77 @@ def tarjeta(f, t, proyecto, foto, columna):
     return lz.svg(proyecto["titulo"])
 
 
+ALTO_ACTIVIDAD = 320
+
+
+def actividad(f, t, datos):
+    """Una tarjeta ancha con las cifras de GitHub y los lenguajes."""
+    H = ALTO_ACTIVIDAD
+    lz = Lienzo(f, t, H)
+    cifras = [
+        (datos["commits"], "commits"),
+        (datos["ultimo_anio"], "en el último año"),
+        (datos["prs"], "PRs fusionados"),
+        (datos["repos"], "repos públicos"),
+    ]
+    lenguajes = datos["lenguajes"]
+    total = sum(n for _, n in lenguajes)
+    fecha = "/".join(reversed(datos["fecha"].split("-")))
+
+    def contenido(minimo, w, margen, interior, columnas, y, tam, alto_cifra):
+        """Las cifras en `columnas`, una raya, la barra de lenguajes, su leyenda y la fecha."""
+        o = [lz.caja(0, 1, w, H, 8, t["sombra"])] if t["sombra"] else []
+        o.append(lz.caja(0, 0, w, H, 8, t["tarjeta"], t["tarjeta_linea"]))
+        for i, (valor, nombre) in enumerate(cifras):
+            x, arriba = margen + (i % columnas) * interior / columnas, y + (i // columnas) * (alto_cifra + 24)
+            o.append(lz.texto(x, arriba, alto_cifra, str(valor), tam, 700, t["titulo"], -25))
+            o.append(lz.texto(x, arriba + alto_cifra, 20, nombre, 14, 500, t["suave"]))
+        y += (len(cifras) // columnas) * (alto_cifra + 24) + 6
+        o.append(f'<rect x="{margen}" y="{y}" width="{interior}" height="1" fill="{t["linea"]}"/>')
+        y += 14
+        o.append(lz.texto(margen, y, 24, "Lenguajes", 16, 600, t["titulo"]))
+        y += 28
+        recorte = f"barra{len(lz.defs)}"  # en <defs>: dentro de una composición oculta no recortaría
+        lz.defs.append(f'<clipPath id="{recorte}"><rect x="{margen}" y="{y}" width="{interior}" height="10" rx="5"/></clipPath>')
+        o.append(f'<g clip-path="url(#{recorte})">')
+        x = margen
+        for nombre, n in lenguajes:
+            ancho = interior * n / total
+            o.append(f'<rect x="{x:.2f}" y="{y}" width="{max(ancho - 2, 1):.2f}" height="10" fill="{LENGUAJES.get(nombre, t["punto"])}"/>')
+            x += ancho
+        o.append("</g>")
+        y += 20
+        x = margen
+        for nombre, _ in lenguajes:
+            ancho = 14 + f.ancho(nombre, 14, 500)
+            if x + ancho > margen + interior:
+                x, y = margen, y + 24
+            o.append(f'<circle cx="{x + 4:.2f}" cy="{y + 12}" r="4" fill="{LENGUAJES.get(nombre, t["punto"])}"/>')
+            o.append(lz.texto(x + 14, y, 24, nombre, 14, 500, t["texto"]))
+            x += ancho + 16
+        y += 32
+        o.append(lz.texto(margen, y, 20, f"Repositorios públicos · {fecha}", 14, 400, t["suave"]))
+        comprobar("actividad", minimo, y + 20, H - 6)
+        return "".join(o)
+
+    def dibujar(minimo):
+        if minimo == EN_HORIZONTAL:  # se dibuja a 828 px y se ajusta si hay algo menos
+            lz.limite = ANCHO_TOTAL
+            dentro = contenido(minimo, ANCHO_TOTAL, 32, ANCHO_TOTAL - 64, 4, 56, 44, 56)
+            return f'<svg width="100%" height="{H}" viewBox="0 0 {ANCHO_TOTAL} {H}" preserveAspectRatio="xMinYMin meet">{dentro}</svg>'
+        fija = minimo == ANCHO_IZQUIERDA
+        margen = 20 if minimo >= ANCHO_DERECHA else 16
+        interior = min(minimo, ANCHO_DERECHA) - 2 * margen
+        return contenido(minimo, ANCHO_DERECHA if fija else "100%", margen, interior, 2, 16, 30, 38)
+
+    lz.composiciones([EN_HORIZONTAL, ANCHO_IZQUIERDA, *ANCHOS], dibujar)
+    return lz.svg("Actividad en GitHub")
+
+
 # ───────────────────────────────── README ──────────────────────────────────
 
 
-def readme():
+def readme(datos):
     def imagen(archivo, medidas, alt, enlace):
         # Todo seguido: un espacio dentro del enlace saldría subrayado.
         return (
@@ -618,6 +688,12 @@ def readme():
     puntos = " ".join(ACTUAL["puntos"])
     antes = " ".join(f"{fechas}: {puesto}. {lugar}." for fechas, puesto, lugar in ANTES)
     botones = "&nbsp;\n".join(imagen(f"boton-{archivo}", 'height="44"', texto, enlace) for archivo, texto, _, _, enlace in BOTONES)
+    repositorios = f"{GITHUB}?tab=repositories"
+    cifras = (
+        f"Actividad en GitHub a {'/'.join(reversed(datos['fecha'].split('-')))}: {datos['commits']} commits "
+        f"({datos['ultimo_anio']} en el último año), {datos['prs']} pull requests fusionados y "
+        f"{datos['repos']} repositorios públicos. Lenguajes: {', '.join(n for n, _ in datos['lenguajes'])}."
+    )
     medida = {"ancha": ANCHO_TOTAL, "izquierda": ANCHO_IZQUIERDA, "derecha": ANCHO_DERECHA}
     proyectos = "\n".join(
         imagen(
@@ -646,9 +722,9 @@ def readme():
 
 {CIERRE}
 
----
+<h3>{imagen("titulo-actividad", 'height="32"', "Actividad en GitHub", repositorios)}</h3>
 
-{ESTADISTICAS}
+{imagen("actividad", f'width="{ANCHO_TOTAL}" align="top"', cifras, repositorios)}
 """
 
 
@@ -659,12 +735,15 @@ def main():
     f = Fuente(portfolio / "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2")
     portadas = portfolio / "public/assets/images/projects"
 
-    archivos = {"README.md": readme()}
+    datos = json.loads((raiz / "datos" / "actividad.json").read_text(encoding="utf-8"))
+    archivos = {"README.md": readme(datos)}
     for tema, t in TEMAS.items():
         bloques = {
             "cabecera": cabecera(f, t),
             "titulo-experiencia": titulo(f, t, "Formación y Experiencia"),
             "titulo-proyectos": titulo(f, t, "Proyectos"),
+            "titulo-actividad": titulo(f, t, "Actividad en GitHub"),
+            "actividad": actividad(f, t, datos),
             "experiencia-actual": experiencia_actual(f, t),
             "experiencia-antes": experiencia_antes(f, t),
         }
