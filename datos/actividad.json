@@ -1,8 +1,8 @@
 {
-  "fecha": "2026-12-29",
-  "commits": 1838,
-  "ultimo_anio": 1379,
-  "prs": 77,
+  "fecha": "2026-12-31",
+  "commits": 1840,
+  "ultimo_anio": 1381,
+  "prs": 79,
   "repos": 32,
   "lenguajes": [
     [
@@ -51,9 +51,9 @@
     ]
   ],
   "privados": {
-    "commits": 458,
-    "ultimo_anio": 364,
-    "prs": 0,
+    "commits": 459,
+    "ultimo_anio": 365,
+    "prs": 1,
     "repos": 16,
     "lenguajes": {
       "Astro": 1,
